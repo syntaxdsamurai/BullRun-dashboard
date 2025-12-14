@@ -1,10 +1,10 @@
-# 🐂 BullRun Dashboard
+# BullRun Dashboard
 
 > **"Asset tracking for the cartoon capitalist."**
 
 A **Neo-Brutalist / Sketchbook** styled cryptocurrency dashboard built with **Next.js 16**. It blends real-time market data with a tactile, gamified interface that feels like a physical notebook on a trading desk.
 
-## 🎨 The Aesthetic: "Sketchbook Brutalism"
+## 🎨 The Aesthetic: "Sketchbook/Blueprint"
 This project rejects the clean, glassmorphic look of modern SaaS. Instead, it embraces:
 * **Hard Edges:** 2px solid black borders on everything.
 * **High Contrast:** Black ink on White paper (or Blueprint Blue in Dark Mode).
