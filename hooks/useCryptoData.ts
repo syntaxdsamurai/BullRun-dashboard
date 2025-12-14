@@ -15,16 +15,21 @@ interface CoinCapHistory {
 }
 
 export function useCryptoData(selectedRange: TimeRange) {
+    // Default to false (Simulation) so we don't lie to the user.
+    // It will flip to true ONLY if the API succeeds.
+    const [isLive, setIsLive] = useState(false);
+
     // Default values to prevent "0.00" flash on load
     const [prices, setPrices] = useState({ BTC: 65000, ETH: 3500, SOL: 150 });
     const [chartData, setChartData] = useState<{ time: string; price: number }[]>([]);
-    const [isLive, setIsLive] = useState(false);
 
     // 1. Fetch Current Prices (BTC, ETH, SOL)
     const fetchPrices = useCallback(async () => {
         try {
             const res = await fetch("https://api.coincap.io/v2/assets?ids=bitcoin,ethereum,solana");
+
             if (!res.ok) throw new Error("Price API Failed");
+
             const data = await res.json();
 
             const newPrices: any = {};
@@ -35,22 +40,19 @@ export function useCryptoData(selectedRange: TimeRange) {
             });
 
             setPrices((prev) => ({ ...prev, ...newPrices }));
-            setIsLive(true);
+            setIsLive(true); // Success: We are LIVE
         } catch (err) {
-            console.warn("Live prices failed, switching to simulation.", err);
-            setIsLive(false);
+            console.warn("Live prices failed, using simulation data.", err);
+            setIsLive(false); // Fail: Fallback to SIMULATION
         }
     }, []);
 
     // 2. Fetch Historical Chart Data (Bitcoin only for the main chart)
     const fetchHistory = useCallback(async () => {
         try {
-            // Map TimeRange to CoinCap API intervals
-            // 1H = 1 minute interval, 24H = 30 min interval, 7D = 12 hour interval
             const intervalMap = { "1H": "m1", "24H": "m30", "7D": "h12" };
             const interval = intervalMap[selectedRange];
 
-            // Calculate start/end times
             const end = Date.now();
             const rangeMs = {
                 "1H": 3600 * 1000,
@@ -62,7 +64,9 @@ export function useCryptoData(selectedRange: TimeRange) {
             const res = await fetch(
                 `https://api.coincap.io/v2/assets/bitcoin/history?interval=${interval}&start=${start}&end=${end}`
             );
+
             if (!res.ok) throw new Error("History API Failed");
+
             const json = await res.json();
 
             const formattedData = json.data.map((point: CoinCapHistory) => ({
@@ -73,6 +77,7 @@ export function useCryptoData(selectedRange: TimeRange) {
             setChartData(formattedData);
         } catch (err) {
             console.warn("History API failed, using simulation fallback.");
+
             // FALLBACK: Generate fake smooth data
             const points = selectedRange === "1H" ? 60 : 24;
             const base = 64000;
@@ -83,12 +88,11 @@ export function useCryptoData(selectedRange: TimeRange) {
         }
     }, [selectedRange]);
 
-    // Initial Load & Polling
     useEffect(() => {
         fetchPrices();
         fetchHistory();
 
-        const intervalId = setInterval(fetchPrices, 10000); // Update prices every 10s
+        const intervalId = setInterval(fetchPrices, 10000);
         return () => clearInterval(intervalId);
     }, [fetchPrices, fetchHistory]);
 
