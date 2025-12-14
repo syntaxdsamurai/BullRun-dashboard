@@ -56,7 +56,7 @@ The "Wow" factor. Every time you execute a trade, a CSS-animated **Thermal Recei
     ```
 
 4.  **Open the dashboard:**
-    Visit [http://localhost:3000](http://localhost:3000)
+    Visit [BullRun Dashboard](https://bull-run-dashboard-by-dhruv.vercel.app/)
 
 ## 👨‍💻 Author
 **Designed & Developed by Dhruv**
