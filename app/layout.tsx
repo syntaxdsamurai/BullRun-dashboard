@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Patrick_Hand, Space_Mono } from "next/font/google"; // New Fonts
+import { Patrick_Hand, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-// 1. Handwriting font for UI elements
+// Handwriting font for UI elements
 const patrickHand = Patrick_Hand({
     weight: "400",
     subsets: ["latin"],
     variable: "--font-sketch",
 });
 
-// 2. Monospace font for the numbers (finance needs readability)
+// Monospace font for numbers
 const spaceMono = Space_Mono({
     weight: ["400", "700"],
     subsets: ["latin"],
@@ -17,8 +17,8 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-    title: "BullRun | Sketch Edition",
-    description: "Asset tracking for the cartoon capitalist.",
+    title: "BullRun | by Dhruv",
+    description: "Cryptocurrency tracking dashboard with sketchbook aesthetics",
 };
 
 export default function RootLayout({

@@ -87,3 +87,60 @@ body {
   transform: translate(2px, 2px);
   box-shadow: none;
 }
+
+/* ✨ Beautiful Hover Effect for Dhruv Signature */
+.dhruv-signature {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.dhruv-signature:hover {
+  letter-spacing: 0.05em;
+  transform: translateY(-2px);
+}
+
+.hover-gradient {
+  position: relative;
+  background: linear-gradient(
+          120deg,
+          var(--accent-pink),
+          var(--accent-cyan),
+          var(--accent-yellow),
+          var(--accent-pink)
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradient-flow 3s ease infinite;
+}
+
+@keyframes gradient-flow {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.dhruv-signature::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(
+          90deg,
+          var(--accent-pink),
+          var(--accent-cyan),
+          var(--accent-yellow)
+  );
+  transition: transform 0.3s ease;
+}
+
+.dhruv-signature:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}

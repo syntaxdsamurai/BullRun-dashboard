@@ -12,7 +12,7 @@ interface MainChartProps {
 export default function MainChart({ data, timeRange, setTimeRange }: MainChartProps) {
     return (
         <div className="neo-card p-6 w-full h-[450px] flex flex-col relative">
-            {/* Tape Effect: Adapts manually to look good on both */}
+            {/* Tape Effect */}
             <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-32 h-6 bg-yellow-200/80 border border-black/20 rotate-1 backdrop-blur-sm"></div>
 
             <div className="flex justify-between items-center mb-6">
@@ -24,7 +24,7 @@ export default function MainChart({ data, timeRange, setTimeRange }: MainChartPr
                             onClick={() => setTimeRange(range)}
                             className={`px-3 py-1 font-bold border-2 border-[var(--ink)] text-xs transition-all ${
                                 timeRange === range
-                                    ? "bg-[var(--ink)] text-[var(--paper)]" // Invert colors for active state
+                                    ? "bg-[var(--ink)] text-[var(--paper)]"
                                     : "bg-transparent text-[var(--ink)] hover:opacity-70"
                             }`}
                         >
@@ -38,7 +38,6 @@ export default function MainChart({ data, timeRange, setTimeRange }: MainChartPr
                 <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={data}>
                         <defs>
-                            {/* Hatch Pattern: Uses 'currentColor' to match the theme's ink */}
                             <pattern id="diagonalHatch" width="10" height="10" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
                                 <line x1="0" y1="0" x2="0" y2="10" stroke="var(--ink)" strokeWidth="1" />
                             </pattern>
@@ -57,7 +56,6 @@ export default function MainChart({ data, timeRange, setTimeRange }: MainChartPr
                                 return null;
                             }}
                         />
-                        {/* The Line: Uses CSS Variable for color */}
                         <Area
                             type="step"
                             dataKey="price"
