@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sketch: var(--font-sketch);
+  --font-mono: var(--font-mono);
+}
+
+/* THEME VARIABLES */
+:root {
+  /* LIGHT MODE (Sketchbook) */
+  --paper: #ffffff;
+  --ink: #000000;
+  --grid: #e5e7eb;   /* Light gray grid */
+  --shadow: #000000; /* Hard black shadow */
+
+  /* Accent Colors (Markers) */
+  --accent-pink: #ff90e8;
+  --accent-cyan: #a0ecd0;
+  --accent-yellow: #fff37a;
+  --accent-green: #86efac;
+  --accent-red: #fca5a5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* DARK MODE (Blueprint) */
+    --paper: #1e3a8a;  /* Blueprint Blue */
+    --ink: #f0f9ff;    /* Chalk White */
+    --grid: #3b82f6;   /* Lighter Blue Grid lines */
+    --shadow: #0f172a; /* Deep Navy Shadow */
+
+    /* Adjust Accents for Blueprint (Slightly Muted/Chalky) */
+    --accent-pink: #d946ef;
+    --accent-cyan: #2dd4bf;
+    --accent-yellow: #facc15;
+    --accent-green: #22c55e;
+    --accent-red: #ef4444;
+  }
+}
+
+/* GLOBAL STYLES */
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+
+  /* The Infinite Grid Pattern */
+  background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 20px 20px;
+
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* UTILITY CLASSES (Using Variables) */
+
+/* The Card: Adaptive Background, Border, and Shadow */
+.neo-card {
+  background-color: var(--paper);
+  border: 2px solid var(--ink);
+  box-shadow: 4px 4px 0px 0px var(--shadow);
+  transition: all 0.2s ease-in-out;
+}
+
+.neo-card:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0px 0px var(--shadow);
+}
+
+/* Buttons */
+.neo-button {
+  background-color: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px 0px 0px var(--shadow);
+  padding: 0.5rem 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.1s;
+}
+
+.neo-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}

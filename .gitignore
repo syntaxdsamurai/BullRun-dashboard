@@ -1,0 +1,8 @@
+@"
+node_modules/
+.next/
+dist/
+build/
+.env
+.idea/
+"@ | Set-Content .gitignore -Encoding Ascii
